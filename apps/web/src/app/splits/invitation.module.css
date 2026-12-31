@@ -1,0 +1,99 @@
+.recipients {
+  display: grid;
+  gap: .3rem;
+  margin: .8rem 0 0;
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+
+.cards {
+  display: grid;
+  gap: .75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  min-width: 0;
+  padding: .85rem;
+  border: 1px solid #dad9d2;
+  border-radius: 10px;
+}
+
+.message {
+  display: grid;
+  gap: .55rem;
+  font-size: .9rem;
+}
+
+.message textarea {
+  width: 100%;
+  padding: .65rem;
+  border: 1px solid #dad9d2;
+  border-radius: 8px;
+  background: #f8f8f4;
+  color: inherit;
+  font: inherit;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  margin-top: .7rem;
+}
+
+.link {
+  padding: .45rem .3rem;
+  color: #0d6245;
+  font-size: .85rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.trackLink {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.choices {
+  display: grid;
+  gap: .5rem;
+  margin: .6rem 0;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .7rem;
+  border: 1px solid #dad9d2;
+  border-radius: 8px;
+  font-size: .9rem;
+}
+
+.choice input {
+  flex: none;
+  accent-color: #117653;
+}
+
+.choice span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.choice strong {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.allocationNote {
+  display: block;
+  color: #435c50;
+  font-size: .76rem;
+}

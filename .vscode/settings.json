@@ -1,0 +1,7 @@
+{
+  "editor.formatOnSave": true,
+  "eslint.workingDirectories": ["apps/web"],
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv.nosync/bin/python",
+  "python.testing.pytestArgs": ["services/core/tests", "workers/receipt/tests"],
+  "python.testing.pytestEnabled": true
+}

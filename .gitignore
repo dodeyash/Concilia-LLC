@@ -1,0 +1,39 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local tools and caches
+.cache/
+.tools/
+.venv/
+.venv.nosync/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# JavaScript
+node_modules/
+.node-deps.nosync/
+.node_modules.icloud-old/
+.next/
+.next-local/
+out/
+*.tsbuildinfo
+
+# Java
+target/
+*.class
+
+# Python
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

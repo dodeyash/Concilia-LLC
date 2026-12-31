@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07110f;
+  --foreground: #f8fafc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  background-image:
+    radial-gradient(circle at 75% 18%, rgb(16 185 129 / 14%), transparent 28rem),
+    radial-gradient(circle at 15% 85%, rgb(20 184 166 / 8%), transparent 24rem);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}

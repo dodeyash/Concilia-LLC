@@ -1,0 +1,138 @@
+.panel {
+  max-width: 680px;
+  margin: 1rem auto 0;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #dad9d2;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.panel h2 {
+  margin: 0 0 1.2rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.label {
+  display: block;
+  margin-bottom: .45rem;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.phoneRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .6rem;
+}
+
+.phoneRow input {
+  min-width: 0;
+  padding: .55rem .7rem;
+  border: 1px solid #c9cec8;
+  border-radius: 8px;
+  background: #fbfbf8;
+  font: inherit;
+}
+
+.phoneRow button,
+.actions button {
+  min-height: 2.65rem;
+  padding: .5rem .85rem;
+  border: 1px solid #117653;
+  border-radius: 8px;
+  background: #117653;
+  color: #fff;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.panel button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.help {
+  margin: .5rem 0 1rem;
+  color: #5f6863;
+  font-size: .83rem;
+}
+
+.host {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.host input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: #117653;
+}
+
+.selection {
+  margin-top: 1.3rem;
+}
+
+.selection > p {
+  font-size: .85rem;
+  font-weight: 750;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .2rem .3rem .2rem .65rem;
+  border-radius: 999px;
+  background: #eaf3ed;
+  color: #124831;
+  font-size: .86rem;
+}
+
+.tags .hostTag {
+  padding: .35rem .7rem;
+}
+
+.tags button {
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: #d5e7dd;
+  color: #124831;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1.4rem;
+}
+
+.actions .back {
+  background: #fff;
+  color: #0d6245;
+}
+
+.error,
+.confirmed {
+  margin: .75rem 0 0;
+  font-size: .85rem;
+}
+
+.error { color: #a13c30; }
+.confirmed { color: #0d6245; font-weight: 750; }
