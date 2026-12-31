@@ -118,7 +118,9 @@ export default function InvitationReview({
       </div>
 
       <p className={styles.help}>
-        Local preview links work in a browser on this computer. Links expire after 30 days.
+        {origin && /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/.test(origin)
+          && "Local links open on this computer. "}
+        Invitation links expire after 30 days.
       </p>
       {error && <p className={styles.error} role="alert">{error}</p>}
       <p className={styles.help} role="status">{notice}</p>
