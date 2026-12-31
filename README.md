@@ -53,6 +53,29 @@ make test
 make lint
 ```
 
+## Vercel preview
+
+Import the repository as a Next.js project and set the root directory to
+`apps/web`. Keep the default install and build commands so Vercel can use the
+repository's npm workspace and lockfile.
+
+Set these server-side environment variables for the deployment.
+
+| Variable | Value |
+| --- | --- |
+| `CORE_API_URL` | HTTPS origin of the Python receipt API gateway |
+| `CORE_API_TOKEN` | Bearer token accepted by the gateway |
+| `HOST_PREVIEW_PASSWORD` | Password for the host preview, with username `preview` |
+
+The gateway must accept the token on `/api/v1/receipts` routes and keep the
+Python service private. Host pages require the preview password. Personalized
+`/invite#…` links are accessible to guests without that password. The preview
+supports receipt uploads up to 4 MB. Use the app's **Copy link** action to test a
+guest flow before enabling automatic SMS.
+
+Vercel hosts the frontend. Split records still live on the Python host, which
+needs persistent storage for the invitation database.
+
 ## Current slice
 
 The repository foundation is in place, along with the first financial domain feature: an

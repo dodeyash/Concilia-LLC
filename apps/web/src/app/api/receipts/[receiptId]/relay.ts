@@ -1,3 +1,5 @@
+import { hostPreviewAccess, requireHostPreviewAccess } from "@/lib/host-preview";
+
 const localOrigin = /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/;
 
 function isPublicGuestOrigin(origin: string) {
@@ -18,21 +20,40 @@ export async function relayReceiptRequest(
 ) {
   const origin = request.headers.get("origin") ?? "";
   const development = process.env.NODE_ENV === "development";
-  const localRequest = development && localOrigin.test(origin) && localOrigin.test(new URL(request.url).origin);
+  const requestOrigin = new URL(request.url).origin;
+  const localRequest = development && localOrigin.test(origin) && localOrigin.test(requestOrigin);
   const publicGuest = action === "/guest" && isPublicGuestOrigin(origin);
-  if (!localRequest && !publicGuest) {
+  const password = process.env.HOST_PREVIEW_PASSWORD;
+  const backendToken = process.env.CORE_API_TOKEN;
+  const coreUrl = (process.env.CORE_API_URL ?? "http://127.0.0.1:8000").replace(/\/$/, "");
+  const hosted = !development && password && backendToken && coreUrl.startsWith("https://");
+  const host = request.headers.get("host");
+  const sameHostedOrigin = host && (origin === `https://${host}`
+    || (localOrigin.test(origin) && origin === `http://${host}`));
+  if (hosted && !sameHostedOrigin) {
+    return Response.json({ detail: "Open this form from the preview site." }, { status: 403 });
+  }
+  if (hosted && action !== "/guest" && !hostPreviewAccess(request.headers, password)) {
+    return requireHostPreviewAccess();
+  }
+  if (!localRequest && !publicGuest && !hosted) {
     return development
       ? Response.json({ detail: "Open the local web app using localhost to continue." }, { status: 403 })
       : Response.json({ detail: "Not found." }, { status: 404 });
   }
 
-  const coreUrl = process.env.CORE_API_URL ?? "http://127.0.0.1:8000";
   const contentType = request.headers.get("content-type");
+  const headers = new Headers();
+  if (contentType) headers.set("content-type", contentType);
+  if (hosted) headers.set("authorization", `Bearer ${backendToken}`);
+
   const upstream: RequestInit & { duplex: "half" } = {
     method: request.method,
     body: request.body,
-    headers: contentType ? { "content-type": contentType } : undefined,
+    headers,
     duplex: "half",
+    cache: "no-store",
+    redirect: "error",
     signal: AbortSignal.any([request.signal, AbortSignal.timeout(action ? 65_000 : 45_000)]),
   };
 
@@ -50,7 +71,8 @@ export async function relayReceiptRequest(
     });
   } catch {
     return Response.json(
-      { detail: "The receipt API did not respond. Check that the Python API is running." },
+      { detail: hosted ? "The receipt API did not respond. Try again shortly."
+        : "The receipt API did not respond. Check that the Python API is running." },
       { status: 503 },
     );
   }

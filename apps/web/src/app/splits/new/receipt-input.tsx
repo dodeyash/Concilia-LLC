@@ -23,7 +23,8 @@ type Attachment = {
   objectKey?: string;
 };
 
-const maxReceiptBytes = 10 * 1024 * 1024;
+const maxReceiptMegabytes = Number(process.env.NEXT_PUBLIC_RECEIPT_UPLOAD_LIMIT_MB ?? 10);
+const maxReceiptBytes = maxReceiptMegabytes * 1024 * 1024;
 const acceptedExtensions = [".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp", ".pdf"];
 const acceptedMimeTypes = [
   "image/jpeg",
@@ -135,7 +136,7 @@ export default function ReceiptInput({
     } else if (nextFile.size === 0) {
       error = "This file is empty. Choose another receipt.";
     } else if (nextFile.size > maxReceiptBytes) {
-      error = "Choose a receipt file of 10 MB or less.";
+      error = `Choose a receipt file of ${maxReceiptMegabytes} MB or less.`;
     }
 
     setFileError(error);
@@ -285,7 +286,7 @@ export default function ReceiptInput({
             >
               {file ? "Choose a different file" : "Choose a file"}
             </button>
-            <small>JPG, PNG, HEIC, HEIF, WebP, or PDF · up to 10 MB</small>
+            <small>JPG, PNG, HEIC, HEIF, WebP, or PDF · up to {maxReceiptMegabytes} MB</small>
           </section>
         )}
 
